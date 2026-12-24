@@ -44,7 +44,7 @@ Developed by [Bishnu Lamsal](https://bishnulamsal.com.np/).
 ## Run locally
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/YOUR-REPO.git
+git clone https://github.com/bishnulamsal/ForSeeTV.git
 cd YOUR-REPO
 python -m http.server 8000
 ```
