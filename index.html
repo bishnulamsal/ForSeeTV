@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ForseeTV – Watch Free Live TV Online | By Bishnu Lamsal</title>
+<meta name="description" content="ForseeTV is a free web TV player for public live channels. Browse by country and category, save favorites and watch in your browser. Developed by Bishnu Lamsal.">
+<meta name="keywords" content="ForseeTV, live TV online, free web TV, IPTV player, Bishnu Lamsal">
+<meta name="author" content="Bishnu Lamsal">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#07121f">
+<link rel="canonical" href="https://bishnulamsal.com.np/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ForseeTV">
+<meta property="og:title" content="ForseeTV – Watch Free Live TV Online | By Bishnu Lamsal">
+<meta property="og:description" content="ForseeTV is a free web TV player for public live channels. Browse by country and category, save favorites and watch in your browser. Developed by Bishnu Lamsal.">
+<meta property="og:url" content="https://bishnulamsal.com.np/">
+<meta property="og:image" content="https://bishnulamsal.com.np/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ForseeTV – Watch Free Live TV Online | By Bishnu Lamsal">
+<meta name="twitter:description" content="ForseeTV is a free web TV player for public live channels. Browse by country and category, save favorites and watch in your browser. Developed by Bishnu Lamsal.">
+<meta name="twitter:image" content="https://bishnulamsal.com.np/og-image.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://iptv-org.github.io" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ForseeTV", "url": "https://bishnulamsal.com.np/", "description": "ForseeTV is a free web TV player for public live channels. Browse by country and category, save favorites and watch in your browser. Developed by Bishnu Lamsal.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web", "image": "https://bishnulamsal.com.np/og-image.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Bishnu Lamsal", "url": "https://bishnulamsal.com.np/"}}</script>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+<style>
+:root{color-scheme:dark;--ink:#eef7ff;--dim:#9db3c7;--glass:#ffffff14;--edge:#ffffff38;--accent:#6fe3d6;--live:#5ee68a;--dead:#ff7b8a}
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.4 system-ui,sans-serif;color:var(--ink);background:radial-gradient(60vw 60vw at 10% 0,#175a8f99,transparent 70%),radial-gradient(50vw 50vw at 100% 100%,#6b2f8a88,transparent 70%),#07121f;height:100dvh;display:grid;grid-template-columns:1fr 390px;gap:14px;padding:14px}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:28px;backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 1px 1px #fff5,0 20px 50px #0006}
+main,aside{min-height:0;min-width:0;display:flex;flex-direction:column;gap:10px;padding:12px}
+.screen{position:relative;flex:1;min-height:0;background:#000;border-radius:20px;overflow:hidden}
+video{width:100%;height:100%;object-fit:contain}
+#msg{position:absolute;left:12px;top:12px;max-width:90%;padding:8px 14px;border-radius:99px;pointer-events:none}
+#msg:empty{display:none}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#now{flex:1;min-width:160px;font-size:19px;font-weight:700}#now small,.ch small{display:block;font-size:12px;font-weight:400;color:var(--dim)}
+button,input,select{font:inherit;color:var(--ink);background:var(--glass);border:1px solid var(--edge);border-radius:99px;padding:8px 14px;min-width:0}
+button,select{cursor:pointer}button:hover{background:#ffffff2b}
+.ic{width:42px;height:42px;padding:0;display:grid;place-items:center;flex:none}
+.on{border-color:var(--accent);background:#6fe3d62b}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+option{color:#000;background:#fff}
+#vol{flex:0 1 120px;padding:0;accent-color:var(--accent)}
+.row{display:flex;gap:8px}.row>*{flex:1}
+#list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:5px;padding:2px}
+.ch{display:flex;align-items:center;gap:10px;text-align:left;border-radius:18px;padding:8px 10px;flex-shrink:0;content-visibility:auto;contain-intrinsic-size:auto 58px}
+.ch img,.ch>svg{width:40px;height:40px;object-fit:contain;flex:none;border-radius:10px;background:#ffffff1a;padding:3px}
+.ch span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sig{display:flex;gap:2px;align-items:end;height:16px}.sig i{width:4px;background:#ffffff30;border-radius:2px}
+.sig i:nth-child(1){height:6px}.sig i:nth-child(2){height:11px}.sig i:nth-child(3){height:16px}
+.s1 i:nth-child(1),.s2 i:nth-child(-n+2),.s3 i{background:var(--live)}.s0 i{background:var(--dead)}
+.dead{opacity:.45}
+@media(max-width:800px){body{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:8px;gap:8px}.screen{flex:none;aspect-ratio:16/9}}
+#glow{position:absolute;inset:0;width:100%;height:100%;filter:blur(30px) saturate(160%);opacity:.6}
+#video{position:relative}
+#ctl{position:absolute;left:10px;right:10px;bottom:10px;display:flex;align-items:center;gap:8px;padding:6px;border-radius:99px;transition:opacity .25s}
+#ctl #gap{flex:1}#ctl #vol{flex:0 1 100px}#ctl select{max-width:130px}
+#big{position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;transition:opacity .25s}
+#big svg{width:32px;height:32px}
+.idle{cursor:none}.idle #ctl,.idle #big,.playing #big{opacity:0;pointer-events:none}
+#ctl:focus-within{opacity:1;pointer-events:auto}
+#spin{display:none;position:absolute;inset:0;margin:auto;width:56px;height:56px;border-radius:50%;border:4px solid #fff3;border-top-color:var(--accent);animation:r .8s linear infinite;pointer-events:none}
+.busy #spin{display:block}.busy #big{display:none}
+@keyframes r{to{transform:rotate(360deg)}}
+#live::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--dim);margin-right:6px}
+#live.on::before{background:var(--dead)}
+.screen:fullscreen{border-radius:0}
+@media(max-width:800px){#ctl{gap:4px;left:4px;right:4px;bottom:4px}#ctl #vol,#ctl #quality{display:none}#ctl .ic{width:36px;height:36px}}
+header h1{font-size:22px}header p,footer{color:var(--dim);font-size:12px}footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<svg style="display:none">
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 5L9 12l10 7zM5 5v14"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M5 5l10 7-10 7zM19 5v14"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7zM3 5v14"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20S3 14 3 8.5A4.5 4.5 0 0112 6a4.5 4.5 0 019 2.500C21 14 12 20 12 20z"/></symbol>
+<symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 8a6 6 0 010 8"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 9l5 6M22 9l-5 6"/></symbol>
+<symbol id="i-pip" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM12 12h6v4h-6z"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+<symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
+<symbol id="i-tv" viewBox="0 0 24 24"><path d="M3 7h18v13H3zM8 3l4 4 4-4"/></symbol>
+<symbol id="i-go" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-fit" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM8 10l-2 2 2 2M16 10l2 2-2 2"/></symbol>
+</svg>
+<main class="glass">
+  <div class="screen"><canvas id="glow" width="32" height="18" aria-hidden="true"></canvas><video id="video" playsinline autoplay></video><div id="spin" aria-label="Loading"></div>
+<button id="big" class="glass" aria-label="Play"></button>
+<div id="ctl" class="glass"><button class="ic" id="pp" aria-label="Play or pause"></button><button id="live" title="Jump to live">Live</button><span id="gap"></span><button class="ic" id="fit" title="Fill screen" aria-label="Fill screen"></button></div><div id="msg" class="glass" role="status"></div></div>
+  <div class="bar">
+    <div id="now">Pick a channel<small id="stats"></small></div>
+    <button class="ic" id="prev" title="Previous channel" data-i="prev"></button>
+    <button class="ic" id="next" title="Next channel" data-i="next"></button>
+    <button class="ic" id="fav" title="Favorite" data-i="heart"></button>
+    <button class="ic" id="pip" title="Mini player" data-i="pip"></button>
+    <button class="ic" id="full" title="Full screen" data-i="full"></button>
+  </div>
+  <div class="bar">
+    <button class="ic" id="mute" title="Mute" data-i="vol"></button>
+    <input id="vol" type="range" min="0" max="1" step="0.05" aria-label="Volume">
+    <select id="quality" aria-label="Quality"><option value="-1">Auto quality</option></select>
+    <select id="sleep" aria-label="Sleep timer"><option value="0">No sleep timer</option><option value="15">Sleep in 15 min</option><option value="30">Sleep in 30 min</option><option value="60">Sleep in 60 min</option></select>
+    <button id="skip" aria-pressed="false">Auto-skip dead</button>
+  </div>
+</main>
+<aside class="glass">
+  <header><h1>ForseeTV</h1><p>Free live TV in your browser</p></header>
+  <input id="search" type="search" placeholder="Search channels" aria-label="Search channels">
+  <div class="row"><select id="group" aria-label="Category"></select><select id="country" aria-label="Country"></select></div>
+  <div class="row"><select id="view" aria-label="Show"><option value="all">All channels</option><option value="fav">Favorites</option><option value="recent">Recently watched</option><option value="live">Checked live only</option></select>
+  <button id="scan" title="Check the channels shown">Check signal</button></div>
+  <div id="count" role="status">Loading channels…</div>
+  <div id="list"></div>
+  <footer>Developed by <a href="https://bishnulamsal.com.np/">Bishnu Lamsal</a>. Channels come from the public iptv-org playlist; ForseeTV hosts no streams.</footer>
+</aside>
+
+<script>
+const $=id=>document.getElementById(id),video=$('video'),list=$('list');
+const icon=n=>`<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
+document.querySelectorAll('[data-i]').forEach(b=>{b.innerHTML=icon(b.dataset.i);b.setAttribute('aria-label',b.title)});
+const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let all=[],shown=[],drawn=0,cur=null,hls=null,timer,sleeper,wait,scanning=false,autoSkip=false,skips=0;
+const favs=new Set(store.get('favs',[]));let recent=store.get('recent',[]);
+const names=new Intl.DisplayNames(['en'],{type:'region'});
+const country=code=>{try{return names.of(code)}catch(e){return code}};
+
+function parse(text){
+  const out=[];let c=null;
+  for(let line of text.split('\n')){
+    line=line.trim();
+    if(line.startsWith('#EXTINF')){
+      const at=k=>(line.match(new RegExp(k+'="([^"]*)"'))||[])[1]||'';
+      let cc=(at('tvg-id').match(/\.([a-z]{2})(@|$)/i)||[])[1]?.toUpperCase()||'';
+      if(cc==='UK')cc='GB';
+      c={name:line.replace(/^(?:[^",]|"[^"]*")*,/,''),logo:at('tvg-logo'),group:at('group-title')||'Other',cc,skip:/http-(referrer|user-agent)=/.test(line)};
+    }else if(line.startsWith('#EXTVLCOPT'))c&&(c.skip=true);
+    else if(line&&!line.startsWith('#')&&c){
+      c.url=line;
+      if(!c.skip&&!/xxx/i.test(c.group)&&!(location.protocol==='https:'&&line.startsWith('http:')))out.push(c);
+      c=null;
+    }
+  }
+  return out;
+}
+
+async function load(){
+  try{
+    const r=await fetch('https://iptv-org.github.io/iptv/index.m3u');
+    if(!r.ok)throw Error(r.status);
+    all=parse(await r.text());
+    const uniq=a=>[...new Set(a)].filter(Boolean);
+    $('group').replaceChildren(new Option('All categories',''),...uniq(all.flatMap(c=>c.group.split(';'))).sort().map(g=>new Option(g)));
+    $('country').replaceChildren(new Option('All countries',''),...uniq(all.map(c=>c.cc)).map(x=>[country(x),x]).sort((a,b)=>a[0].localeCompare(b[0])).map(([n,v])=>new Option(n,v)));
+    filter();
+  }catch(e){$('count').textContent='Could not load the playlist. Check your connection and reload.'}
+}
+
+function filter(){
+  const q=$('search').value.trim().toLowerCase(),g=$('group').value,cc=$('country').value,v=$('view').value;
+  shown=all.filter(c=>(!q||c.name.toLowerCase().includes(q))&&(!g||c.group.split(';').includes(g))&&(!cc||c.cc===cc)
+    &&(v==='all'||(v==='fav'&&favs.has(c.url))||(v==='recent'&&recent.includes(c.url))||(v==='live'&&c.sig>0)));
+  if(v==='recent')shown.sort((a,b)=>recent.indexOf(a.url)-recent.indexOf(b.url));
+  list.replaceChildren();list.scrollTop=0;drawn=0;
+  $('count').textContent=shown.length?shown.length.toLocaleString()+' channels':v==='live'?'No checked channels yet. Choose All channels, then Check signal.':'No channels found. Change the search or filters.';
+  draw();
+}
+
+function mark(c){
+  if(!c.el)return;
+  c.el.classList.toggle('dead',c.sig===0);
+  const s=c.el.querySelector('.sig');
+  s.className='sig s'+(c.sig??'');
+  s.title=c.sig===undefined?'Not checked':c.sig?'Live, strength '+c.sig+' of 3':'Dead or blocked';
+}
+
+function draw(){
+  const frag=document.createDocumentFragment();
+  for(const c of shown.slice(drawn,drawn+=60)){
+    const b=document.createElement('button');b.className='ch'+(c===cur?' on':'');
+    b.innerHTML=icon('tv')+'<span></span><div class="sig"><i></i><i></i><i></i></div>';
+    if(c.logo){const img=new Image(),old=b.firstChild;img.loading='lazy';img.alt='';img.referrerPolicy='no-referrer';img.onerror=()=>img.replaceWith(old);img.src=c.logo;old.replaceWith(img)}
+    const s=document.createElement('small');s.textContent=[c.group,c.cc&&country(c.cc)].filter(Boolean).join(', ');
+    b.querySelector('span').append(c.name,s);
+    b.onclick=()=>{skips=0;play(c)};c.el=b;mark(c);frag.append(b);
+  }
+  list.append(frag);
+}
+
+// live check: can the browser fetch the stream list, and how quickly
+async function check(c){
+  if(!/\.m3u8/i.test(c.url))return;
+  const t=performance.now(),ac=new AbortController(),to=setTimeout(()=>ac.abort(),7000);
+  try{
+    const r=await fetch(c.url,{signal:ac.signal,cache:'no-store'});
+    if(!r.ok||!(await r.text()).includes('#EXTM3U'))throw 0;
+    const ms=performance.now()-t;c.sig=ms<800?3:ms<2500?2:1;
+  }catch(e){c.sig=0}
+  clearTimeout(to);mark(c);
+}
+$('scan').onclick=async()=>{
+  if(scanning){scanning=false;return}
+  scanning=true;$('scan').textContent='Stop checking';
+  const queue=shown.slice(0,200);let done=0;const total=queue.length;
+  await Promise.all(Array.from({length:6},async()=>{
+    while(scanning&&queue.length){await check(queue.shift());$('count').textContent=`Checked ${++done} of ${total}`}
+  }));
+  scanning=false;$('scan').textContent='Check signal';
+};
+
+function fail(){
+  clearTimeout(timer);if(!cur)return;
+  cur.sig=0;mark(cur);
+  $('msg').textContent='This channel is offline or blocked.';
+  if(autoSkip&&skips++<10)step(1);
+}
+
+function play(c){
+  cur?.el?.classList.remove('on');cur=c;c.el?.classList.add('on');
+  $('now').firstChild.textContent=c.name;$('stats').textContent='';$('msg').textContent='Connecting…';
+  $('fav').classList.toggle('on',favs.has(c.url));
+  $('quality').length=1;
+  recent=[c.url,...recent.filter(u=>u!==c.url)].slice(0,30);store.set('recent',recent);
+  clearTimeout(timer);timer=setTimeout(fail,15000);
+  hls?.destroy();hls=null;video.removeAttribute('src');video.load();
+  const start=()=>video.play().catch(()=>{clearTimeout(timer);$('msg').textContent='Press play to start.'});
+  if(window.Hls&&Hls.isSupported()&&/\.m3u8/i.test(c.url)){
+    const h=hls=new Hls({capLevelToPlayerSize:true,startFragPrefetch:true,abrEwmaDefaultEstimate:1e6,maxBufferLength:30,backBufferLength:30,liveSyncDurationCount:3});
+    let net=0,media=0;
+    h.on(Hls.Events.MANIFEST_PARSED,()=>{h.levels.forEach((l,i)=>$('quality').add(new Option(l.height?l.height+'p':Math.round(l.bitrate/1000)+' kbps',i)));start()});
+    h.on(Hls.Events.FRAG_BUFFERED,()=>{const l=h.levels[h.currentLevel];$('stats').textContent=(l?.height?l.height+'p, ':'')+(h.bandwidthEstimate/1e6).toFixed(1)+' Mbps'});
+    h.on(Hls.Events.ERROR,(_,d)=>{
+      if(!d.fatal)return;
+      if(d.type===Hls.ErrorTypes.MEDIA_ERROR&&media++<2)h.recoverMediaError();
+      else if(d.type===Hls.ErrorTypes.NETWORK_ERROR&&h.levels?.length&&net++<3)h.startLoad();
+      else{h.destroy();hls=null;fail()}
+    });
+    h.loadSource(c.url);h.attachMedia(video);
+  }else{video.src=c.url;start()}
+}
+
+function step(n){
+  if(!shown.length)return;
+  const i=shown.indexOf(cur),j=i<0?0:(i+n+shown.length)%shown.length;
+  while(drawn<=j)draw();
+  play(shown[j]);shown[j].el.scrollIntoView({block:'nearest'});
+}
+
+video.volume=store.get('vol',0.8);
+function syncVol(){const off=video.muted||!video.volume;$('vol').value=video.muted?0:video.volume;$('mute').innerHTML=icon(off?'mute':'vol')}
+video.onvolumechange=()=>{syncVol();store.set('vol',video.volume)};syncVol();
+$('vol').oninput=e=>{video.volume=+e.target.value;video.muted=false};
+$('mute').onclick=()=>video.muted=!video.muted;
+video.addEventListener('playing',()=>{clearTimeout(timer);skips=0;$('msg').textContent='';if(cur&&!cur.sig){cur.sig=2;mark(cur)}});
+video.addEventListener('error',()=>{if(!hls&&video.getAttribute('src'))fail()});
+list.addEventListener('scroll',()=>{if(list.scrollTop+list.clientHeight>list.scrollHeight-300&&drawn<shown.length)draw()},{passive:true});
+$('search').oninput=()=>{clearTimeout(wait);wait=setTimeout(filter,200)};
+$('group').onchange=$('country').onchange=$('view').onchange=filter;
+$('quality').onchange=e=>{if(hls)hls.currentLevel=+e.target.value};
+$('sleep').onchange=e=>{clearTimeout(sleeper);const m=+e.target.value;if(m)sleeper=setTimeout(()=>{video.pause();e.target.value=0},m*60000)};
+$('skip').onclick=e=>{autoSkip=!autoSkip;e.currentTarget.classList.toggle('on',autoSkip);e.currentTarget.setAttribute('aria-pressed',autoSkip)};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('fav').onclick=()=>{
+  if(!cur)return;
+  favs.has(cur.url)?favs.delete(cur.url):favs.add(cur.url);
+  store.set('favs',[...favs]);$('fav').classList.toggle('on',favs.has(cur.url));
+  if($('view').value==='fav')filter();
+};
+$('pip').onclick=()=>video.requestPictureInPicture?.().catch(()=>$('msg').textContent='Start a channel first.');
+const full=()=>{const p=video.parentElement;document.fullscreenElement?document.exitFullscreen():p.requestFullscreen?p.requestFullscreen():video.webkitEnterFullscreen?.()};
+$('full').onclick=full;
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('input,select,video'))return;
+  const k=e.key;
+  if(k==='PageUp'||k==='PageDown'){e.preventDefault();step(k==='PageUp'?-1:1)}
+  else if(k==='ArrowUp'||k==='ArrowDown'){e.preventDefault();video.volume=Math.min(1,Math.max(0,video.volume+(k==='ArrowUp'?.05:-.05)))}
+  else if(k==='m')video.muted=!video.muted;
+  else if(k==='f')full();
+  else if(k==='/'){e.preventDefault();$('search').focus()}
+});
+const screen_=video.parentElement,ctl=$('ctl');
+ctl.insertBefore($('mute'),$('gap'));ctl.insertBefore($('vol'),$('gap'));
+ctl.insertBefore($('quality'),$('fit'));ctl.append($('pip'),$('full'));
+$('fit').innerHTML=icon('fit');
+let idle;
+function wake(){screen_.classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>{if(!video.paused)screen_.classList.add('idle')},3000)}
+const toggle=()=>{if(!cur){step(1);return}video.paused?video.play().catch(()=>{}):video.pause()};
+function state(){const p=video.paused;screen_.classList.toggle('playing',!p);$('pp').innerHTML=icon(p?'go':'pause');$('big').innerHTML=icon('go');wake()}
+const busy=b=>screen_.classList.toggle('busy',b);
+video.addEventListener('play',state);video.addEventListener('pause',()=>{busy(false);state()});
+['loadstart','waiting'].forEach(n=>video.addEventListener(n,()=>busy(!!cur)));
+['playing','canplay','error'].forEach(n=>video.addEventListener(n,()=>busy(false)));
+$('pp').onclick=$('big').onclick=toggle;
+screen_.addEventListener('pointermove',wake);screen_.addEventListener('focusin',wake);
+let touch=false;
+video.addEventListener('pointerdown',e=>touch=e.pointerType==='touch');
+video.onclick=()=>{if(!touch)toggle();else if(screen_.classList.contains('idle'))wake();else screen_.classList.add('idle')};
+video.ondblclick=full;
+const edge=()=>hls?.liveSyncPosition??(video.seekable.length?video.seekable.end(video.seekable.length-1):null);
+$('live').onclick=()=>{const t=edge();if(t!=null)video.currentTime=t;video.play().catch(()=>{})};
+video.addEventListener('timeupdate',()=>{const t=edge();$('live').classList.toggle('on',!video.paused&&t!=null&&t-video.currentTime<12)});
+$('fit').onclick=e=>{const f=video.style.objectFit!=='cover';video.style.objectFit=f?'cover':'';e.currentTarget.classList.toggle('on',f)};
+document.addEventListener('keydown',e=>{if((e.key===' '||e.key==='k')&&!e.target.matches('input,select,button,video')){e.preventDefault();toggle()}});
+// ambient glow: a tiny copy of the picture, blurred behind the video
+const g=$('glow').getContext('2d');
+setInterval(()=>{if(!video.paused&&!document.hidden&&video.readyState>1)try{g.drawImage(video,0,0,32,18)}catch(e){}},500);
+state();
+load();
+</script>
+</body>
+</html>
